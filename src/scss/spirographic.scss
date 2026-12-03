@@ -1,8 +1,8 @@
-// цвета квадратов (.swatch-red и т.д.) берём из общего файла,
-// а вид панели ниже перебиваем под макет
+// les couleurs des carrés (.swatch-red, etc.) viennent du fichier commun,
+// le style du panneau est redéfini plus bas selon la maquette
 @import "./input-button.scss";
 
-/* ===== Цвета из макета ===== */
+/* ===== Couleurs de la maquette ===== */
 :root {
   --bg: #020b09;
   --green: #3ddc84;
@@ -21,15 +21,15 @@ body {
   color: var(--green);
   font-family: "VT323", monospace;
   font-size: 22px;
-  text-shadow: 0 0 4px rgba(61, 220, 132, 0.5); /* лёгкое свечение */
+  text-shadow: 0 0 4px rgba(61, 220, 132, 0.5); /* léger effet lumineux */
 }
 
-/* ===== ЭЛТ-эффект: строки развёртки поверх всего ===== */
+/* ===== Effet écran cathodique : lignes de balayage par-dessus tout ===== */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  pointer-events: none; /* не мешает кликать */
+  pointer-events: none; /* n'empêche pas de cliquer */
   background: repeating-linear-gradient(
     rgba(0, 0, 0, 0.18) 0px,
     rgba(0, 0, 0, 0.18) 1px,
@@ -38,14 +38,14 @@ body::after {
   );
 }
 
-/* ===== ДВЕ КОЛОНКИ: холст | панель ===== */
+/* ===== DEUX COLONNES : canvas | panneau ===== */
 #app {
   display: grid;
   grid-template-columns: 1fr 380px;
   height: 100vh;
 }
 
-/* ===== Левая часть ===== */
+/* ===== Partie gauche ===== */
 #stage {
   display: flex;
   flex-direction: column;
@@ -68,7 +68,7 @@ body::after {
   }
 }
 
-/* READY_ / RUNNING_ / CLOSED_ в углу экрана */
+/* READY_ / RUNNING_ / CLOSED_ dans le coin de l'écran */
 #status {
   position: absolute;
   top: 10px;
@@ -86,7 +86,7 @@ body::after {
   margin-top: 18px;
 }
 
-/* ===== Кнопки ===== */
+/* ===== Boutons ===== */
 button {
   font-family: inherit;
   font-size: 26px;
@@ -136,7 +136,7 @@ button.big {
   }
 }
 
-/* ===== Чекбоксы (создаёт sketch) ===== */
+/* ===== Cases à cocher (créées par le JS) ===== */
 #checks .check {
   display: flex;
   align-items: center;
@@ -171,7 +171,7 @@ button.big {
   }
 }
 
-/* ===== Правая панель ===== */
+/* ===== Panneau de droite ===== */
 #side {
   display: block;
   width: auto;
@@ -218,7 +218,7 @@ button.big {
   }
 }
 
-/* стрелки ‹ значение › */
+/* flèches ‹ valeur › */
 .control-row {
   gap: 10px;
 
@@ -235,7 +235,7 @@ button.big {
     text-shadow: none;
 
     &::before {
-      content: none; /* убираем картинку-стрелку из input-button.scss */
+      content: none; /* on enlève l'image de flèche de input-button.scss */
     }
     &:hover {
       background: #fffbb0;
@@ -256,7 +256,7 @@ button.big {
   }
 }
 
-/* образцы цвета */
+/* carrés de couleur */
 .swatches {
   gap: 8px;
 
@@ -272,7 +272,7 @@ button.big {
   }
 }
 
-/* ===== Узкий экран: панель уходит под холст ===== */
+/* ===== Écran étroit : le panneau passe sous le canvas ===== */
 @media (max-width: 900px) {
   body {
     overflow: auto;
@@ -299,7 +299,7 @@ button.big {
   }
 }
 
-/* ===== Телефон: просим открыть на компьютере ===== */
+/* ===== Téléphone : on demande d'ouvrir sur un ordinateur ===== */
 #mobile-msg {
   display: none;
 }

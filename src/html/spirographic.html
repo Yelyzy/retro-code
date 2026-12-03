@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Spirographe numérique</title>
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
-    <!-- пиксельный шрифт -->
+    <!-- police pixel -->
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../scss/spirographic.scss" />
   </head>
   <body>
     <div id="app">
-      <!-- слева: холст в рамке + чекбоксы и кнопки под ним -->
+      <!-- gauche : le canvas dans un cadre + cases à cocher et boutons en dessous -->
       <main id="stage">
         <div id="canvas-holder">
-          <!-- p5 кладёт canvas сюда -->
+          <!-- p5 place le canvas ici -->
           <div id="status" aria-live="polite">READY_</div>
         </div>
 
@@ -30,7 +30,7 @@
         </div>
       </main>
 
-      <!-- справа: панель MECHANISM / STROKE -->
+      <!-- droite : panneau MECHANISM / STROKE -->
       <aside id="side">
         <section class="panel">
           <h2>MECHANISM</h2>
@@ -115,7 +115,7 @@
       </aside>
     </div>
 
-    <!-- сообщение для телефонов -->
+    <!-- message pour les téléphones -->
     <div id="mobile-msg">Please open the spirograph on a computer 🖥️</div>
 
     <script src="../js/spirographic.js" type="module"></script>

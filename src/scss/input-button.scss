@@ -1,4 +1,4 @@
-/* ===== ПРАВАЯ ПАНЕЛЬ: MECHANISM + STROKE ===== */
+/* ===== PANNEAU DE DROITE : MECHANISM + STROKE ===== */
 $swatches: (
   "red": #d4260e,
   "blue": #02d8fc,
@@ -21,7 +21,7 @@ $swatches: (
   display: flex;
   flex-direction: column;
   gap: 30px;
-  /* две секции выше экрана: панель прокручивается сама */
+  /* les deux sections sont plus hautes que l'écran : le panneau défile tout seul */
   overflow-y: auto;
 
   h2 {
@@ -30,7 +30,7 @@ $swatches: (
     text-align: center;
     padding: 10px 10px;
     background: linear-gradient(180deg, hsl(60deg 0% 0%) 87.5%, hsl(0deg 0% 4.0077%) 100%);
-    /* плашка на всю ширину панели */
+    /* bandeau sur toute la largeur du panneau */
     margin: 0 -20px;
     border-radius: 4px;
     font-weight: 400;
@@ -100,7 +100,7 @@ $swatches: (
     color: #030b0e;
   }
 
-  /* перебиваем общие стили button из main.scss */
+  /* on remplace les styles de button de main.scss */
   button {
     position: relative;
     flex: none;
@@ -112,7 +112,7 @@ $swatches: (
     box-shadow: none;
     cursor: pointer;
 
-    /* картинка 40x40: 34px кнопка + 3px обводка с каждой стороны */
+    /* image 40x40 : bouton de 34px + contour de 3px de chaque côté */
     &::before {
       content: "";
       position: absolute;
@@ -121,13 +121,13 @@ $swatches: (
     }
   }
 
-  /* в svg стрелка смотрит вправо, левую отражаем */
+  /* dans le svg la flèche pointe à droite, on retourne celle de gauche */
   .arrow-left::before {
     transform: scaleX(-1);
   }
 }
 
-/* ===== цветные квадраты (radio) ===== */
+/* ===== carrés de couleur (radio) ===== */
 .swatches {
   display: flex;
   gap: 8px;
@@ -140,7 +140,7 @@ $swatches: (
     margin: 0;
     cursor: pointer;
 
-    /* выбранный цвет (в макете этого состояния нет) */
+    /* couleur choisie (cet état n'existe pas dans la maquette) */
     &:checked,
     &:focus-visible {
       outline: 2px solid #fff;
