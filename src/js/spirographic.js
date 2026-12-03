@@ -27,9 +27,9 @@ let lastPen = null; // предыдущая точка пера
 let scrollMode = false;
 
 function setup() {
-  const stage = document.getElementById("stage");
-  const canvas = createCanvas(max(stage.clientWidth, 1), max(stage.clientHeight, 1));
-  canvas.parent(stage);
+  const holder = document.getElementById("canvas-holder");
+  const canvas = createCanvas(max(holder.clientWidth, 1), max(holder.clientHeight, 1));
+  canvas.parent(holder); // холст внутри рамки
   setupPanel(); // подключаем кнопки панели
   restart(false);
 }
@@ -87,8 +87,10 @@ function mechanism(time) {
     y: y + penDist * sin(penAngle),
   };
 
-  // ПОВОРОТ "БУМАГИ": за весь рисунок — ровно один полный круг
-  let rot = time / params.turns;
+  // ПОВОРОТ "БУМАГИ": бумага медленно поворачивается, поэтому каждый
+  // новый оборот ложится рядом с предыдущим. paperSpin() — сколько раз
+  // бумага повернётся за весь рисунок (обычно 1, см. функцию ниже).
+  let rot = (time * paperSpin()) / params.turns;
   for (let c of list) rotateAround(c, rot);
   rotateAround(pen, rot);
 
@@ -101,6 +103,30 @@ function mechanism(time) {
   }
 
   return { circles: list, pen: pen };
+}
+
+// Сколько раз повернуть бумагу за весь рисунок.
+// Обычно 1 раз. Но если у (turns + 1) и (k + 1) есть общий делитель,
+// линия замыкается РАНЬШЕ: например, k = 2, turns = 8 → 9 и 3 делятся
+// на 3, и рисунок готов уже через 8 / 3 ≈ 2,7 оборота, а остальные
+// обороты перо едет по той же линии. Тогда берём другое число поворотов
+// (−1, 2, −2…), при котором рисунок замыкается ровно через turns оборотов.
+function paperSpin() {
+  let n = params.turns;
+  for (let a = 1; a < 50; a++) {
+    for (let m of [a, -a]) {
+      if (n + m !== 0 && gcd(a, n) === 1 && gcd(abs(n + m), params.k + 1) === 1) {
+        return m;
+      }
+    }
+  }
+  return 1;
+}
+
+// наибольший общий делитель двух чисел
+function gcd(a, b) {
+  while (b) [a, b] = [b, a % b];
+  return a;
 }
 
 // =====================================================
@@ -188,9 +214,9 @@ function restart(shouldPlay = false) {
 }
 
 function windowResized() {
-  const stage = document.getElementById("stage");
-  if (!stage || stage.clientWidth === 0 || stage.clientHeight === 0) return;
-  resizeCanvas(stage.clientWidth, stage.clientHeight);
+  const holder = document.getElementById("canvas-holder");
+  if (!holder || holder.clientWidth === 0 || holder.clientHeight === 0) return; // холст скрыт
+  resizeCanvas(holder.clientWidth, holder.clientHeight);
   restart(false);
 }
 

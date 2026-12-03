@@ -1,10 +1,13 @@
-// стили панели (стрелки, поля, цветные квадраты) — те же, что на главной
+// цвета квадратов (.swatch-red и т.д.) берём из общего файла,
+// а вид панели ниже перебиваем под макет
 @import "./input-button.scss";
 
-@font-face {
-  font-family: "EASVHS";
-  src: url(../assets/font/EASVHS.ttf) format("truetype");
-  font-weight: 400;
+/* ===== Цвета из макета ===== */
+:root {
+  --bg: #020b09;
+  --green: #3ddc84;
+  --green-dark: #1d4d3d;
+  --yellow: #f8f47a;
 }
 
 * {
@@ -14,134 +17,299 @@
 body {
   margin: 0;
   overflow: hidden;
-  background: #03100d;
-  color: #43ec8e;
-  font-family: "EASVHS", monospace;
+  background: var(--bg);
+  color: var(--green);
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  text-shadow: 0 0 4px rgba(61, 220, 132, 0.5); /* лёгкое свечение */
+}
+
+/* ===== ЭЛТ-эффект: строки развёртки поверх всего ===== */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* не мешает кликать */
+  background: repeating-linear-gradient(
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 /* ===== ДВЕ КОЛОНКИ: холст | панель ===== */
 #app {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 380px;
   height: 100vh;
 }
 
+/* ===== Левая часть ===== */
 #stage {
-  position: relative;
-  flex: 1; /* холст занимает всё, что осталось от панели */
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  padding: 24px;
+}
+
+#canvas-holder {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 2px solid var(--green);
+  border-radius: 6px;
   overflow: hidden;
+  box-shadow: 0 0 12px rgba(61, 220, 132, 0.3);
+
+  canvas {
+    display: block;
+  }
 }
 
-#side {
-  width: 400px;
-  flex: none;
-  border-left: 2px solid #14513a;
-  padding: 36px 20px 24px;
-}
-
-canvas {
-  display: block;
-}
-
-#stage canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#status,
-#controls {
-  position: absolute;
-  z-index: 1;
-}
-
+/* READY_ / RUNNING_ / CLOSED_ в углу экрана */
 #status {
-  top: 16px;
-  left: 18px;
-  font-size: 18px;
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  z-index: 1;
   line-height: 1;
   pointer-events: none;
 }
 
-#controls {
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
+#bottom {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  pointer-events: none;
+  gap: 24px;
+  margin-top: 18px;
+}
 
-  #checks,
-  #acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    pointer-events: auto;
+/* ===== Кнопки ===== */
+button {
+  font-family: inherit;
+  font-size: 26px;
+  color: var(--green);
+  background: #000;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  padding: 6px 0;
+  cursor: pointer;
+  text-shadow: inherit;
+
+  &:hover {
+    background: var(--green-dark);
   }
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+#actions {
+  width: 360px;
+  flex: none;
+
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .row button {
+    flex: 1;
+  }
+}
+
+button.big {
+  width: 100%;
+  background: var(--yellow);
+  color: #000;
+  border-color: var(--yellow);
+  text-shadow: none;
+
+  &:hover {
+    background: #fffbb0;
+  }
+}
+
+/* ===== Чекбоксы (создаёт sketch) ===== */
+#checks .check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  text-align: left;
+  user-select: none;
+
+  &:hover {
+    background: none;
+  }
+
+  .box {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    background: #3a3a1a;
+    border: 2px solid var(--yellow);
+    border-radius: 4px;
+    color: #000;
+    text-align: center;
+    line-height: 26px;
+    text-shadow: none;
+  }
+
+  &.on .box {
+    background: var(--yellow);
+  }
+}
+
+/* ===== Правая панель ===== */
+#side {
+  display: block;
+  width: auto;
+  border-left: 1px solid var(--green-dark);
+  padding: 36px 20px;
+  overflow-y: auto;
+
+  h2 {
+    margin: 0 0 20px;
+    padding: 8px;
+    background: #000;
+    border-radius: 0;
+    text-align: center;
+    font-family: inherit;
+    font-weight: normal;
+    font-size: 30px;
+    letter-spacing: normal;
+    text-shadow: inherit;
+  }
+}
+
+.panel {
+  display: block;
+  margin-bottom: 40px;
+}
+
+.panel-body,
+.panel-stroke {
+  display: block;
+  max-width: none;
+}
+
+.control {
+  display: block;
+  margin: 0 0 18px 20px;
+
+  label,
+  .control-label {
+    display: block;
+    margin: 0 0 6px;
+    font-family: inherit;
+    font-size: 22px;
+    color: var(--green);
+  }
+}
+
+/* стрелки ‹ значение › */
+.control-row {
+  gap: 10px;
 
   button {
-    min-height: 34px;
-    padding: 6px 10px;
-    border: 1px solid #43ec8e;
-    border-radius: 2px;
-    background: rgba(3, 16, 13, 0.9);
-    box-shadow: none;
-    color: #43ec8e;
-    font: 12px "EASVHS", monospace;
-    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: var(--yellow);
+    color: #000;
+    border: 1px solid var(--yellow);
+    border-radius: 3px;
+    font-size: 26px;
+    line-height: 1;
+    text-shadow: none;
 
-    &:hover,
-    &:focus-visible,
-    &.on {
-      background: #43ec8e;
-      color: #03100d;
+    &::before {
+      content: none; /* убираем картинку-стрелку из input-button.scss */
     }
-
-    &:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    &:hover {
+      background: #fffbb0;
     }
   }
 
-  .check {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  input {
+    height: 34px;
+    padding: 0 10px;
+    background: #0b1f19;
+    border: 1px solid var(--green);
+    font-family: inherit;
+    font-size: 22px;
+    color: var(--green);
+    text-shadow: inherit;
+    outline: none;
+    cursor: default;
+  }
+}
 
-    .box {
-      display: inline-grid;
-      width: 16px;
-      height: 16px;
-      place-items: center;
-      border: 1px solid currentColor;
+/* образцы цвета */
+.swatches {
+  gap: 8px;
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+    border: 2px solid transparent;
+
+    &:checked {
+      outline: none;
+      border-color: #fff;
     }
   }
 }
 
-@media (max-width: 850px) {
+/* ===== Узкий экран: панель уходит под холст ===== */
+@media (max-width: 900px) {
   body {
     overflow: auto;
   }
-
   #app {
-    min-height: 100vh;
+    display: block;
     height: auto;
-    flex-direction: column;
   }
-
-  #stage {
+  #canvas-holder {
     flex: none;
-    height: 60vh;
+    height: 60vw;
     min-height: 320px;
   }
-
-  #side {
+  #bottom {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  #actions {
     width: 100%;
-    max-height: none;
-    border-top: 2px solid #14513a;
-    border-left: 0;
+  }
+  #side {
+    border-left: none;
+    border-top: 1px solid var(--green-dark);
+  }
+}
+
+/* ===== Телефон: просим открыть на компьютере ===== */
+#mobile-msg {
+  display: none;
+}
+@media (max-width: 480px) {
+  body > *:not(#mobile-msg) {
+    display: none;
+  }
+  #mobile-msg {
+    display: block;
+    padding: 40px;
+    text-align: center;
   }
 }
