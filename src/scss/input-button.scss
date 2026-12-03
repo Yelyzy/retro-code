@@ -124,8 +124,14 @@ $swatches: (
       background: url("../assets/img/arrow.svg") center / 40px 40px no-repeat;
     }
 
-    /* survol : variante "hover" de la maquette (ombre intérieure, sans contour) */
-    &:hover::before,
+    /* survol : variante "hover" de la maquette (ombre intérieure, sans contour).
+       seulement avec une souris : sur écran tactile le survol resterait "collé" après un tap */
+    @media (hover: hover) {
+      &:hover::before {
+        inset: 0;
+        background: url("../assets/img/arrow-hover.svg") center / 34px 34px no-repeat;
+      }
+    }
     &:focus-visible::before {
       inset: 0;
       background: url("../assets/img/arrow-hover.svg") center / 34px 34px no-repeat;

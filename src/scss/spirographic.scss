@@ -30,6 +30,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 442px;
   height: 100vh;
+  height: 100dvh; // tient compte des barres du navigateur sur mobile
 }
 
 /* ===== Partie gauche ===== */
@@ -104,8 +105,10 @@ body {
     color: var(--green);
     cursor: pointer;
 
-    &:hover {
-      background: #0b2a1c;
+    @media (hover: hover) {
+      &:hover {
+        background: #0b2a1c;
+      }
     }
     &:active {
       transform: translateY(1px);
@@ -196,44 +199,76 @@ body {
   background-attachment: local; // les points suivent le défilement du panneau
 }
 
-/* ===== Écran étroit : le panneau passe sous le canvas ===== */
-@media (max-width: 900px) {
+@media (max-width: 1280px), (max-height: 760px) {
   body {
     overflow: auto;
   }
   #app {
-    display: block;
+    grid-template-columns: 1fr 380px;
     height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
   #canvas-holder {
     flex: none;
-    height: 60vw;
-    min-height: 320px;
+    height: clamp(320px, 60vh, 720px);
   }
   #bottom {
-    flex-wrap: wrap;
-    gap: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
   }
   #actions {
     width: 100%;
+    margin-top: 0;
   }
   #side {
-    border-left: none;
-    border-top: 1px solid var(--green);
+    padding: 32px 14px;
   }
 }
 
-/* ===== Téléphone : on demande d'ouvrir sur un ordinateur ===== */
-#mobile-msg {
-  display: none;
-}
-@media (max-width: 480px) {
-  body > *:not(#mobile-msg) {
-    display: none;
-  }
-  #mobile-msg {
+@media (max-width: 900px) {
+  #app {
     display: block;
-    padding: 40px;
-    text-align: center;
+  }
+  #stage {
+    padding: 24px 20px;
+  }
+  #canvas-holder {
+    height: clamp(300px, 65vw, 600px);
+  }
+  #side {
+    padding: 32px 20px;
+    border-left: none;
+    border-top: 1px solid var(--green);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 4px;
+
+    .swatch {
+      width: auto;
+      height: auto;
+      aspect-ratio: 1; // reste carré
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  #checks .check {
+    font-size: 16px;
+  }
+  #actions button {
+    font-size: 20px;
+  }
+}
+
+// Téléphone à l'horizontale
+@media (max-height: 500px) and (orientation: landscape) {
+  #canvas-holder {
+    height: 75vh;
+    height: 75dvh;
+    min-height: 220px;
   }
 }
