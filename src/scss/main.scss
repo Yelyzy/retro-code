@@ -141,9 +141,17 @@ h2 {
 button {
   display: flex;
   padding: 14px 40px;
+  /* mini contour en relief (gris clair en haut/à gauche, gris foncé en bas/à droite)
+     + contour olive de 3px autour */
+  border: 2px outset #767676;
   border-radius: 4px;
   background: var(--accent-yellow, #f8fc81);
   box-shadow: 0 0 0 3px #3b3c1a;
+
+  /* appui : le relief s'inverse (le bouton "s'enfonce"), puis revient en relâchant */
+  &:active {
+    border-style: inset;
+  }
 
   & a {
     text-transform: uppercase;

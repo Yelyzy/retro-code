@@ -116,13 +116,22 @@ body {
     }
   }
 
+  /* PLAY : même bouton que START DRAWING de la page d'accueil
+     (mini contour en relief + contour olive de 3px) */
   button.big {
-    border: 0;
+    border: 2px outset #767676;
     background: var(--yellow);
     color: var(--dark-text);
+    box-shadow: 0 0 0 3px #3b3c1a;
 
+    /* comme START DRAWING : pas de changement au survol, il reste jaune */
     &:hover {
-      background: #fffbb0;
+      background: var(--yellow);
+    }
+    /* appui : le relief s'inverse, puis revient en relâchant (pas de décalage) */
+    &:active {
+      border-style: inset;
+      transform: none;
     }
   }
 }
