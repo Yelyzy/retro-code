@@ -92,7 +92,10 @@ $swatches: (
     padding: 0 9px;
     border: 1px solid #43ec8e;
     border-radius: 0;
-    background: #5f554e;
+    /* shader "Dither" de la maquette (Bayer 16x16, mono #7d7066, luminosité 80 %, contraste 0.72) :
+       motif calculé une fois dans une tuile 16x16 px ; #5f554e = sa couleur moyenne */
+    background: #5f554e url("../assets/img/dither-input.png") 0 0 / 16px 16px repeat;
+    image-rendering: pixelated; // garde les pixels du motif nets
     font-family: $font-text;
     font-size: 16px;
     text-transform: uppercase;
