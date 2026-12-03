@@ -25,13 +25,12 @@ $swatches: (
   overflow-y: auto;
 
   h2 {
-    font-family: "EASVHS";
+    font-family: $font-main;
     font-size: 24px;
     text-align: center;
     padding: 10px 10px;
     background: linear-gradient(180deg, hsl(60deg 0% 0%) 87.5%, hsl(0deg 0% 4.0077%) 100%);
-    /* bandeau sur toute la largeur du panneau */
-    margin: 0 -20px;
+    margin: 0;
     border-radius: 4px;
     font-weight: 400;
     line-height: normal;
@@ -72,7 +71,8 @@ $swatches: (
 
   label,
   .control-label {
-    font-family: "EASVHS";
+    margin: 0;
+    font-family: $font-text;
     font-size: 20px;
     line-height: normal;
     text-transform: uppercase;
@@ -93,7 +93,7 @@ $swatches: (
     border: 1px solid #43ec8e;
     border-radius: 0;
     background: #5f554e;
-    font-family: "EASVHS";
+    font-family: $font-text;
     font-size: 16px;
     text-transform: uppercase;
     font-feature-settings: "zero" 1;
@@ -110,6 +110,7 @@ $swatches: (
     border: 0;
     background: none;
     box-shadow: none;
+    font-size: 0; /* cache le caractère ‹ › : on voit seulement l'image */
     cursor: pointer;
 
     /* image 40x40 : bouton de 34px + contour de 3px de chaque côté */
@@ -118,6 +119,13 @@ $swatches: (
       position: absolute;
       inset: -3px;
       background: url("../assets/img/arrow.svg") center / 40px 40px no-repeat;
+    }
+
+    /* survol : variante "hover" de la maquette (ombre intérieure, sans contour) */
+    &:hover::before,
+    &:focus-visible::before {
+      inset: 0;
+      background: url("../assets/img/arrow-hover.svg") center / 34px 34px no-repeat;
     }
   }
 

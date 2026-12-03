@@ -1,4 +1,5 @@
-@import "./spirograph.scss";
+@import "./typography.scss";
+@import "./effects.scss";
 @import "./input-button.scss";
 
 * {
@@ -19,8 +20,9 @@ video {
 }
 
 html {
-  background-color: #030b0e;
-  font-family: "EASVHS";
+  // fond "Shape-based particles" de la maquette (version fixe)
+  @include dots-background(#030b0e);
+  font-family: $font-main;
 }
 
 body {
@@ -37,18 +39,17 @@ body {
   gap: 30px;
 }
 
-@font-face {
-  font-family: "EASVHS";
-  src: url(../assets/font/EASVHS.ttf) format(".ttf");
+.subtitle {
+  font-family: $font-text;
+  font-size: 20px;
   font-weight: 400;
+  text-transform: uppercase;
+  color: #43ec8e;
 }
 
-.subtitle {
-  font-family: "EASVHS";
-  font-size: 20px;
-  letter-spacing: 2.56px;
-  text-transform: uppercase;
-  color: rgba(67, 236, 142);
+/* > MECHANICAL DRAWING MACHINE_ : vert à 70 % dans la maquette */
+.tv-info .subtitle {
+  color: rgba(67, 236, 142, 0.7);
 }
 
 main {
@@ -60,6 +61,7 @@ main {
 }
 
 .subtitle.deg {
+  color: rgba(67, 236, 142, 0.5); // INSPIRED BY THE CLASSIC SPIROGRAPH : vert à 50 %
   position: absolute;
   top: 0;
   left: -32px;
@@ -127,9 +129,13 @@ h2 {
   font-size: clamp(32px, 8vw, 128px);
 }
 
+/* petits titres (LIVE PREVIEW…) : police CoFo, sans halo ni espacement */
 h2 {
+  font-family: $font-text;
   font-size: 20px;
-  text-shadow: 0;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-shadow: none;
 }
 
 button {
@@ -141,7 +147,7 @@ button {
 
   & a {
     text-transform: uppercase;
-    font-family: "EASVHS";
+    font-family: $font-main;
     font-size: 24px;
     letter-spacing: 0.48px;
   }
@@ -207,16 +213,16 @@ button {
 .loader-bar {
   height: 22px;
   display: grid;
-  gap: 0.8px;
-  padding: 1px 1px;
+  gap: 2px;
+  padding: 1.5px 5px;
   grid-template-columns: repeat(20, 1fr);
-  border: 1px solid #f8fc81;
+  border: 1.5px solid #f8fc81;
   animation: solidBlock 0s 1.8s forwards;
 }
 
 .block-meter {
   background-color: #f8fc81;
-  border-radius: 25%;
+  @include lens-block; // shader "Lens distortion" de la maquette
   animation: bgBlock 0s 1.8s forwards;
 }
 .block-meter:nth-of-type(1) {
@@ -404,23 +410,43 @@ button {
   width: 100%;
   z-index: 1;
   height: 100px;
+
+  /* la minification de Parcel enlève width="100%" du svg : on le remet ici */
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 }
+/* cadre des formules x(t) / y(t) — "Frame 53" de la maquette (367 x 100),
+   son bord droit est à 152px du bord droit de la grille, 1px au-dessus de la grille */
 .section-text-decor {
   position: absolute;
   z-index: 10;
-  top: 0;
-  right: 66px;
-  background-color: #08110f;
-  padding: 20px 25px;
+  top: -1px;
+  right: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 367px;
+  max-width: calc(100% - 152px);
+  height: 100px;
+  padding: 26px 20px;
   box-sizing: border-box;
-  box-shadow: inset 0 0 0 1px #43ec8e;
-  width: max-content;
-  max-width: calc(100% - 132px);
+  background-color: #08110f;
+  border: 1px solid #43ec8e;
   opacity: 0.8;
+  white-space: nowrap;
 }
-.section-text-decor > p {
-  font-family: "EASVHS";
-  text-transform: lowercase;
-  letter-spacing: 2.56px;
+
+/* les deux lignes de formule l'une sous l'autre */
+.section-text-decor-lines {
+  display: flex;
+  flex-direction: column;
+}
+.section-text-decor p {
+  font-family: $font-text;
+  font-size: 20px;
+  color: #43ec8e;
   font-style: normal;
 }

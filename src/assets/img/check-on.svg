@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="arrow" filter="url(#filter0_d_0_4)">
+<rect x="3" y="3" width="34" height="34" rx="4" fill="#F8FC81"/>
+<g id="Frame 64" transform="rotate(90 20 20)">
+<path id="Vector" shape-rendering="crispEdges" d="M24.6297 22.8056H21.5388V25.8965H24.6297V22.8056Z" fill="black"/>
+<path id="Vector_2" shape-rendering="crispEdges" d="M21.5387 25.9091H18.4478V29H21.5387V25.9091Z" fill="black"/>
+<path id="Vector_3" shape-rendering="crispEdges" d="M24.6297 16.6366H21.5388V19.7275H24.6297V16.6366Z" fill="black"/>
+<path id="Vector_4" shape-rendering="crispEdges" d="M21.5387 13.5458H18.4478V16.6367H21.5387V13.5458Z" fill="black"/>
+<path id="Vector_5" shape-rendering="crispEdges" d="M27.7206 19.7148H24.6297V22.8057H27.7206V19.7148Z" fill="black"/>
+<path id="Vector_6" shape-rendering="crispEdges" d="M18.4612 10.456H15.3703V13.5469H18.4612V10.456Z" fill="black"/>
+<path id="Vector_7" shape-rendering="crispEdges" d="M15.3703 7.36515H12.2794V10.4561H15.3703V7.36515Z" fill="black"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="3" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_0_4"/>
+<feOffset/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.231373 0 0 0 0 0.235294 0 0 0 0 0.101961 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+</defs>
+</svg>

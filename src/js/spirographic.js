@@ -8,15 +8,15 @@ let params = {
   turns: 10, // après combien de tours le dessin se referme
   speed: 5, // vitesse de l'animation
   thickness: 1, // épaisseur du trait en px
-  colour: "#3ddc84", // couleur du trait
+  colour: "#43ec8e", // couleur du trait
   showWheels: true, // afficher les roues
   outside: true, // ROLL ON THE OUTSIDE — rouler à l'extérieur (false = à l'intérieur)
 };
 
 // couleurs de l'interface
-const BG = "#03100d";
-const GRID = "#0d2a22";
-const WHEEL = "#f8f47a";
+const BG = "#030b0e";
+const GRID = "#0f3425"; // vert #43ec8e à 18 % sur le fond, comme la grille de la maquette
+const WHEEL = "#f8fc81";
 
 // 2. ÉTAT
 
@@ -41,6 +41,10 @@ function setup() {
   canvas.parent(holder); // le canvas va dans le cadre
   setupPanel(); // on branche les boutons du panneau
   restart(false);
+
+  // au démarrage la page n'est pas encore tout à fait en place : le cadre grandit ensuite.
+  // on surveille donc la taille du cadre lui-même (pas seulement celle de la fenêtre)
+  new ResizeObserver(windowResized).observe(holder);
 }
 
 function draw() {
@@ -239,10 +243,11 @@ function restart(shouldPlay = false) {
   setPlaying(shouldPlay);
 }
 
-// la fenêtre change de taille → on adapte le canvas au cadre
+// le cadre (ou la fenêtre) change de taille → on adapte le canvas au cadre
 function windowResized() {
   const holder = document.getElementById("canvas-holder");
   if (!holder || holder.clientWidth === 0 || holder.clientHeight === 0) return; // canvas caché
+  if (holder.clientWidth === width && holder.clientHeight === height) return; // déjà à la bonne taille
   resizeCanvas(holder.clientWidth, holder.clientHeight); //le canvas prend la nouvelle taille du cadre
   restart(false);
 }
@@ -287,24 +292,6 @@ const CONTROLS = [
     step: 10,
     text: (v) => v + "%",
     redraw: true,
-  },
-  {
-    id: "turns",
-    key: "turns",
-    min: 1,
-    max: 20,
-    step: 1,
-    text: (v) => v,
-    redraw: true,
-  },
-  {
-    id: "speed",
-    key: "speed",
-    min: 1,
-    max: 10,
-    step: 1,
-    text: (v) => v,
-    redraw: false,
   },
   {
     id: "thickness",
@@ -390,7 +377,6 @@ function createCheckbox(label, initialValue, onChange) {
 
   const box = document.createElement("span");
   box.className = "box";
-  box.textContent = initialValue ? "✓" : "";
   const text = document.createElement("span");
   text.textContent = label;
   item.append(box, text);
@@ -399,7 +385,6 @@ function createCheckbox(label, initialValue, onChange) {
   let value = initialValue;
   item.addEventListener("click", () => {
     value = !value;
-    box.textContent = value ? "✓" : "";
     item.classList.toggle("on", value);
     item.setAttribute("aria-pressed", String(value));
     onChange(value);
@@ -424,7 +409,7 @@ function setPlaying(value, status) {
   }
 }
 
-// écrit READY_, RUNNING_, CLOSED_… dans le coin de l'écran
+// écrit READY_, RUNNING_, CLOSED_… (caché à l'écran, lu par les lecteurs d'écran)
 function setStatus(value) {
   document.getElementById("status").textContent = value;
 }

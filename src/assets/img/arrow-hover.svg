@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="arrow" filter="url(#filter0_i_0_18)">
+<rect width="34" height="34" rx="4" fill="#F8FC81"/>
+<path id="Vector" shape-rendering="crispEdges" d="M24.7282 3.09091H9.27363V6.18182H24.7282V3.09091Z" fill="black"/>
+<path id="Vector_2" shape-rendering="crispEdges" d="M24.7282 27.8182H9.27363V30.9091H24.7282V27.8182Z" fill="black"/>
+<path id="Vector_3" shape-rendering="crispEdges" d="M9.27363 6.22355H6.18272V9.31446H9.27363V6.22355Z" fill="black"/>
+<path id="Vector_4" shape-rendering="crispEdges" d="M18.5596 18.5567H15.4687V21.6476H18.5596V18.5567Z" fill="black"/>
+<path id="Vector_5" shape-rendering="crispEdges" d="M15.4687 21.6601H12.3778V24.751H15.4687V21.6601Z" fill="black"/>
+<path id="Vector_6" shape-rendering="crispEdges" d="M18.5596 12.3873H15.4687V15.4782H18.5596V12.3873Z" fill="black"/>
+<path id="Vector_7" shape-rendering="crispEdges" d="M15.4687 9.29642H12.3778V12.3873H15.4687V9.29642Z" fill="black"/>
+<path id="Vector_8" shape-rendering="crispEdges" d="M21.6506 15.4658H18.5596V18.5567H21.6506V15.4658Z" fill="black"/>
+<path id="Vector_9" shape-rendering="crispEdges" d="M9.27363 24.7273H6.18272V27.8182H9.27363V24.7273Z" fill="black"/>
+<path id="Vector_10" shape-rendering="crispEdges" d="M27.8194 24.7273H24.7285V27.8182H27.8194V24.7273Z" fill="black"/>
+<path id="Vector_11" shape-rendering="crispEdges" d="M27.8194 6.22351H24.7285V9.31442H27.8194V6.22351Z" fill="black"/>
+<path id="Vector_12" shape-rendering="crispEdges" d="M30.9102 9.27271H27.8193V24.7361H30.9102V9.27271Z" fill="black"/>
+<path id="Vector_13" shape-rendering="crispEdges" d="M6.18267 9.27273H3.09176C3.09469 14.4272 3.08882 19.5728 3.09176 24.7273H6.18267C6.17973 19.5728 6.1856 14.4272 6.18267 9.27273Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_i_0_18" x="0" y="0" width="34" height="34" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="1.6"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.231865 0 0 0 0 0.236178 0 0 0 0 0.103567 0 0 0 1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_18"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,22 @@
+/* ===== EFFETS DES SHADERS FIGMA, EN VERSION FIXE (CSS) ===== */
+
+// "Shape-based particles" : grille de points verts sur fond noir, le tout à 20 % d'opacité.
+// Dans Figma les points réagissent à la souris ; ici ils restent immobiles.
+// réglages Figma : dot density 58 % (un point tous les ~3.3 px), dot scale 45 % (~1.5 px)
+@mixin dots-background($base: null) {
+  $dots: radial-gradient(circle, rgba(70, 138, 87, 0.2) 0.75px, transparent 1.25px)
+    0 0 / 3.33px 3.33px;
+  $dim: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+
+  @if $base {
+    background: $dots, $dim, $base;
+  } @else {
+    background: $dots, $dim;
+  }
+}
+
+// "Lens distortion" : arrondit les blocs et adoucit leurs bords
+@mixin lens-block {
+  border-radius: 3px / 4px;
+  box-shadow: inset 0 0 1.5px rgba(0, 0, 0, 0.55);
+}

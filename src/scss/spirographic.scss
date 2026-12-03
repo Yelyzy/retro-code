@@ -1,13 +1,15 @@
-// les couleurs des carrés (.swatch-red, etc.) viennent du fichier commun,
-// le style du panneau est redéfini plus bas selon la maquette
+// page de dessin, d'après la maquette Figma « MacBook Pro 14" - 10 » (1512 x 982)
+// le panneau de droite (titres, flèches, champs, carrés de couleur) vient du fichier commun
+@import "./typography.scss";
+@import "./effects.scss";
 @import "./input-button.scss";
 
 /* ===== Couleurs de la maquette ===== */
 :root {
-  --bg: #020b09;
-  --green: #3ddc84;
-  --green-dark: #1d4d3d;
-  --yellow: #f8f47a;
+  --bg: #030b0e; // body/0
+  --green: #43ec8e; // accent/green
+  --yellow: #f8fc81; // accent/yellow
+  --dark-text: #08110f; // texte du bouton PLAY
 }
 
 * {
@@ -19,29 +21,14 @@ body {
   overflow: hidden;
   background: var(--bg);
   color: var(--green);
-  font-family: "VT323", monospace;
-  font-size: 22px;
-  text-shadow: 0 0 4px rgba(61, 220, 132, 0.5); /* léger effet lumineux */
-}
-
-/* ===== Effet écran cathodique : lignes de balayage par-dessus tout ===== */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none; /* n'empêche pas de cliquer */
-  background: repeating-linear-gradient(
-    rgba(0, 0, 0, 0.18) 0px,
-    rgba(0, 0, 0, 0.18) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  font-family: $font-main;
+  font-size: 20px;
 }
 
 /* ===== DEUX COLONNES : canvas | panneau ===== */
 #app {
   display: grid;
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: 1fr 442px;
   height: 100vh;
 }
 
@@ -51,31 +38,32 @@ body::after {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  padding: 24px;
+  padding: 41px 26px 41px 28px;
 }
 
 #canvas-holder {
   position: relative;
   flex: 1;
   min-height: 0;
-  border: 2px solid var(--green);
-  border-radius: 6px;
+  background: var(--bg);
+  border: 3px solid var(--green);
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 0 12px rgba(61, 220, 132, 0.3);
 
   canvas {
     display: block;
   }
 }
 
-/* READY_ / RUNNING_ / CLOSED_ dans le coin de l'écran */
+/* READY_ / RUNNING_ / CLOSED_ : absent de la maquette, donc caché à l'écran
+   mais toujours lu par les lecteurs d'écran */
 #status {
   position: absolute;
-  top: 10px;
-  left: 14px;
-  z-index: 1;
-  line-height: 1;
-  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 #bottom {
@@ -83,193 +71,120 @@ body::after {
   justify-content: space-between;
   align-items: flex-start;
   gap: 24px;
-  margin-top: 18px;
+  margin-top: 32px;
 }
 
-/* ===== Boutons ===== */
-button {
-  font-family: inherit;
-  font-size: 26px;
-  color: var(--green);
-  background: #000;
-  border: 1px solid var(--green);
-  border-radius: 3px;
-  padding: 6px 0;
-  cursor: pointer;
-  text-shadow: inherit;
-
-  &:hover {
-    background: var(--green-dark);
-  }
-  &:active {
-    transform: translateY(1px);
-  }
-  &:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-}
-
+/* ===== Boutons PLAY / RESTART / EXPORT ===== */
 #actions {
-  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 400px;
   flex: none;
+  margin-top: 30px;
 
   .row {
     display: flex;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 12px;
   }
   .row button {
     flex: 1;
   }
-}
 
-button.big {
-  width: 100%;
-  background: var(--yellow);
-  color: #000;
-  border-color: var(--yellow);
-  text-shadow: none;
+  button {
+    height: 54px;
+    padding: 10px;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #000 87.5%, #0a0a0a 100%);
+    font-family: inherit;
+    font-size: 24px;
+    letter-spacing: 0.48px;
+    text-transform: uppercase;
+    color: var(--green);
+    cursor: pointer;
 
-  &:hover {
-    background: #fffbb0;
+    &:hover {
+      background: #0b2a1c;
+    }
+    &:active {
+      transform: translateY(1px);
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  button.big {
+    border: 0;
+    background: var(--yellow);
+    color: var(--dark-text);
+
+    &:hover {
+      background: #fffbb0;
+    }
   }
 }
 
 /* ===== Cases à cocher (créées par le JS) ===== */
+#checks {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 #checks .check {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
+  gap: 16px;
   padding: 0;
   border: 0;
   background: none;
-  font-size: 22px;
+  font-family: $font-text;
+  font-size: 20px;
+  text-transform: uppercase;
   text-align: left;
+  color: var(--green);
+  cursor: pointer;
   user-select: none;
 
-  &:hover {
-    background: none;
-  }
-
+  /* case de la maquette : désactivée = carré sombre vide */
   .box {
+    position: relative;
     flex: none;
-    width: 30px;
-    height: 30px;
-    background: #3a3a1a;
-    border: 2px solid var(--yellow);
-    border-radius: 4px;
-    color: #000;
-    text-align: center;
-    line-height: 26px;
-    text-shadow: none;
+    width: 34px;
+    height: 34px;
+
+    /* image 40x40 : carré de 34px + contour de 3px de chaque côté */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      background: url("../assets/img/check-off.svg") center / 40px 40px
+        no-repeat;
+    }
   }
 
-  &.on .box {
-    background: var(--yellow);
+  /* activée = carré jaune avec la coche */
+  &.on .box::before {
+    background-image: url("../assets/img/check-on.svg");
   }
 }
 
 /* ===== Panneau de droite ===== */
 #side {
-  display: block;
-  width: auto;
-  border-left: 1px solid var(--green-dark);
-  padding: 36px 20px;
-  overflow-y: auto;
+  border-left: 1px solid var(--green);
+  padding: 41px 21px;
+  /* halo très léger autour de la ligne verte, comme dans la maquette
+     (« Vector 1 » : flou 13px, + ombre du panneau à 20 % d'opacité) */
+  box-shadow:
+    0 0 40px rgba(70, 138, 87, 0.12),
+    0 0 106px rgba(67, 236, 142, 0.03);
 
-  h2 {
-    margin: 0 0 20px;
-    padding: 8px;
-    background: #000;
-    border-radius: 0;
-    text-align: center;
-    font-family: inherit;
-    font-weight: normal;
-    font-size: 30px;
-    letter-spacing: normal;
-    text-shadow: inherit;
-  }
-}
-
-.panel {
-  display: block;
-  margin-bottom: 40px;
-}
-
-.panel-body,
-.panel-stroke {
-  display: block;
-  max-width: none;
-}
-
-.control {
-  display: block;
-  margin: 0 0 18px 20px;
-
-  label,
-  .control-label {
-    display: block;
-    margin: 0 0 6px;
-    font-family: inherit;
-    font-size: 22px;
-    color: var(--green);
-  }
-}
-
-/* flèches ‹ valeur › */
-.control-row {
-  gap: 10px;
-
-  button {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    background: var(--yellow);
-    color: #000;
-    border: 1px solid var(--yellow);
-    border-radius: 3px;
-    font-size: 26px;
-    line-height: 1;
-    text-shadow: none;
-
-    &::before {
-      content: none; /* on enlève l'image de flèche de input-button.scss */
-    }
-    &:hover {
-      background: #fffbb0;
-    }
-  }
-
-  input {
-    height: 34px;
-    padding: 0 10px;
-    background: #0b1f19;
-    border: 1px solid var(--green);
-    font-family: inherit;
-    font-size: 22px;
-    color: var(--green);
-    text-shadow: inherit;
-    outline: none;
-    cursor: default;
-  }
-}
-
-/* carrés de couleur */
-.swatches {
-  gap: 8px;
-
-  .swatch {
-    width: 26px;
-    height: 26px;
-    border: 2px solid transparent;
-
-    &:checked {
-      outline: none;
-      border-color: #fff;
-    }
-  }
+  /* fond "Shape-based particles" de la maquette (version fixe) */
+  @include dots-background;
+  background-attachment: local; // les points suivent le défilement du panneau
 }
 
 /* ===== Écran étroit : le panneau passe sous le canvas ===== */
@@ -295,7 +210,7 @@ button.big {
   }
   #side {
     border-left: none;
-    border-top: 1px solid var(--green-dark);
+    border-top: 1px solid var(--green);
   }
 }
 

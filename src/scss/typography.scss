@@ -1,0 +1,25 @@
+/* ===== TYPOGRAPHIE : police du projet ===== */
+// à importer en premier dans chaque fichier de page (main.scss, spirographic.scss)
+
+@font-face {
+  font-family: "EASVHS";
+  src: url(../assets/font/EASVHS.ttf) format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; // affiche le texte tout de suite, la police arrive après
+}
+
+// police des textes courts (labels, valeurs, sous-titres) — "CoFo Sans Pixel" dans Figma
+// attention : c'est la version d'essai (Trial) de la police
+@font-face {
+  font-family: "CoFo Sans Pixel";
+  src: url(../assets/font/CoFoSansPixel-Regular-Trial.otf) format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+// EASVHS : titres et boutons (MECHANISM, PLAY, SPIROGRAPH…)
+$font-main: "EASVHS", monospace;
+// CoFo Sans Pixel : tout le reste du texte
+$font-text: "CoFo Sans Pixel", monospace;
