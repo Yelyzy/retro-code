@@ -570,3 +570,10 @@ button {
     padding-bottom: 27px; // espace sous la grille (maquette téléphone)
   }
 }
+
+#preview-holder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+}
