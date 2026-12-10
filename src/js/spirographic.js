@@ -472,7 +472,7 @@ function setupTouchScroll(holder) {
     }
     newGesture = false;
     // un doigt parcourt moins de distance qu'une molette, d'où le diviseur plus petit
-    advance(ceil((distance / 5) * stepsPerFrame()));
+    advance(ceil((distance / 10) * stepsPerFrame()));
   });
 
   const stop = () => (lastY = null);
