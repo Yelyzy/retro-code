@@ -40,6 +40,7 @@ function setup() {
   );
   canvas.parent(holder); // le canvas va dans le cadre
   setupPanel(); // on branche les boutons du panneau
+  setupTouchScroll(holder); // le doigt remplace la molette sur téléphone et tablette
   restart(false);
 
   // au démarrage la page n'est pas encore tout à fait en place : le cadre grandit ensuite.
@@ -356,6 +357,8 @@ function setupPanel() {
   });
   createCheckbox("TURN WITH THE SCROLL WHEEL", scrollMode, (value) => {
     scrollMode = value;
+    // en mode scroll, un doigt sur le cadre ne fait plus défiler la page (voir le CSS)
+    document.getElementById("canvas-holder").classList.toggle("scroll-mode", value);
     setPlaying(false);
     document.getElementById("play").disabled = value;
     setStatus(value ? "SCROLL_" : "READY_");
@@ -442,7 +445,42 @@ function mouseWheel(event) {
   return false; // ne pas faire défiler la page
 }
 
-// 15. LIEN AVEC p5
+// 15. DOIGT (téléphone et tablette)
+
+// il n'y a pas de molette : glisser le doigt dans le cadre fait avancer le dessin.
+// En dehors du cadre, la page défile normalement.
+function setupTouchScroll(holder) {
+  let lastY = null; // position précédente du doigt (null = pas de geste en cours)
+  let newGesture = false;
+
+  holder.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return; // la souris garde la molette
+    lastY = event.clientY;
+    newGesture = true;
+  });
+
+  holder.addEventListener("pointermove", (event) => {
+    if (!scrollMode || lastY === null || event.pointerType === "mouse") return;
+    const distance = Math.abs(event.clientY - lastY);
+    if (distance === 0) return;
+    lastY = event.clientY;
+
+    // dessin fini : seul un nouveau geste le recommence (pour ne pas l'effacer par accident)
+    if (t >= TWO_PI * params.turns) {
+      if (!newGesture) return;
+      restart(false);
+    }
+    newGesture = false;
+    // un doigt parcourt moins de distance qu'une molette, d'où le diviseur plus petit
+    advance(ceil((distance / 5) * stepsPerFrame()));
+  });
+
+  const stop = () => (lastY = null);
+  holder.addEventListener("pointerup", stop);
+  holder.addEventListener("pointercancel", stop);
+}
+
+// 16. LIEN AVEC p5
 
 // type="module" cache les fonctions dans le fichier — on les donne à p5 via window
 window.setup = setup;

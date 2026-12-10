@@ -54,6 +54,14 @@ body {
   canvas {
     display: block;
   }
+
+  // mode « scroll » : le geste du doigt reste dans le cadre
+  &.scroll-mode {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
 }
 
 /* READY_ / RUNNING_ / CLOSED_ : absent de la maquette, donc caché à l'écran
