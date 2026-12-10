@@ -358,7 +358,9 @@ function setupPanel() {
   createCheckbox("TURN WITH THE SCROLL WHEEL", scrollMode, (value) => {
     scrollMode = value;
     // en mode scroll, un doigt sur le cadre ne fait plus défiler la page (voir le CSS)
-    document.getElementById("canvas-holder").classList.toggle("scroll-mode", value);
+    document
+      .getElementById("canvas-holder")
+      .classList.toggle("scroll-mode", value);
     setPlaying(false);
     document.getElementById("play").disabled = value;
     setStatus(value ? "SCROLL_" : "READY_");
@@ -472,7 +474,7 @@ function setupTouchScroll(holder) {
     }
     newGesture = false;
     // un doigt parcourt moins de distance qu'une molette, d'où le diviseur plus petit
-    advance(ceil((distance / 10) * stepsPerFrame()));
+    advance(ceil((distance / 7) * stepsPerFrame()));
   });
 
   const stop = () => (lastY = null);
