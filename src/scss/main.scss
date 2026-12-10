@@ -378,6 +378,11 @@ button {
     bgBlock 0s 1.8s forwards;
 }
 
+.indicator {
+  animation:
+  bgBlock 0s 1.8s forwards;
+}
+
 @keyframes blinky1 {
   99% {
     opacity: 0;
