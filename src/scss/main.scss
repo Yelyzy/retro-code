@@ -150,6 +150,7 @@ button {
   border: 2px outset #767676;
   border-radius: 4px;
   background: var(--accent-yellow, #f8fc81);
+  color: #030b0e; // sans couleur explicite, iOS affiche le texte des boutons en bleu
   box-shadow: 0 0 0 3px #3b3c1a;
 
   /* appui : le relief s'inverse (le bouton "s'enfonce"), puis revient en relâchant */
